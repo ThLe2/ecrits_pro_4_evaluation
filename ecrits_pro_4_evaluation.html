@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évaluation de la journée — Écrits professionnels 4</title>
+<style>
+
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:11px 0;
+ padding:11px 13px;background:#FCF9FB;border:1px solid var(--filet);border-radius:9px}
+.champ .lb{flex:1 1 340px;font-size:15px}
+.champ .pts{font-size:12px;color:var(--gris-moyen);white-space:nowrap}
+input.num,select.ch{font-family:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--gris);min-width:210px}
+input.num{min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+input.num:focus,select.ch:focus{outline:none;border-color:var(--prune)}
+input.num:disabled,select.ch:disabled{background:#F1EBEF;color:var(--gris-moyen);cursor:not-allowed}
+.champ.just{border-color:#BFE0CC;background:#F3FAF5}
+.champ.faux{border-color:#EFC9C9;background:#FDF5F5}
+.verdict{font-weight:800;font-size:13px;white-space:nowrap}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn:disabled{background:#C9B7C3;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--filet)}
+.btn.sec:hover{background:var(--prune-clair)}
+.barre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.fige{display:inline-block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:6px 11px;border-radius:20px}
+.corr{display:none;margin-top:16px}.corr.on{display:block}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;
+ background:var(--prune-fonce);color:#fff;border-radius:10px;padding:18px 22px;margin:18px 0}
+.score .gros{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#fff}
+.score .lib{font-size:14px;color:#EAD3E3}
+.opt{display:block;background:#fff;border:1.5px solid var(--filet);border-radius:9px;
+ padding:11px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-right:10px}
+.opt.sel{border-color:var(--prune);background:var(--prune-clair)}
+.opt.bonne{border-color:var(--ok);background:#F3FAF5}
+.opt.mauvaise{border-color:var(--ko);background:#FDF5F5}
+.opt.verrou{cursor:not-allowed}
+.qbloc{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:18px 20px;margin:16px 0}
+.qnum{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.qth{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:4px 9px;border-radius:20px;margin-left:8px}
+.qen{font-size:16.5px;font-weight:700;color:var(--vert);margin:8px 0 4px}
+.multi{font-size:12.5px;color:var(--gris-moyen);font-style:italic;margin-bottom:6px}
+.prog{height:8px;background:var(--filet);border-radius:20px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:var(--prune);width:0;transition:width .25s}
+.sticky{position:sticky;bottom:0;background:var(--creme);padding:12px 0;border-top:1px solid var(--filet)}
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;
+ border:1.5px solid var(--filet);border-radius:9px;background:#fff;color:var(--gris);resize:vertical}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac:disabled{background:#F1EBEF;color:var(--gris-moyen)}
+.cpt{font-size:12.5px;color:var(--gris-moyen);margin-top:5px}
+.sticky{position:sticky;bottom:0}
+#voile{position:fixed;inset:0;background:rgba(94,19,73,.93);z-index:99;
+ display:flex;align-items:center;justify-content:center;padding:20px}
+#voile .ident{background:var(--creme);border-radius:14px;padding:26px 28px;max-width:520px;width:100%}
+#voile .champ{background:#fff}
+@media print{.btn,.sticky,#voile{display:none}}
+
+
+#depot .depot-f{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+#depot .depot-f label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--prune-fonce,#5E1349);flex:1 1 200px}
+#depot .depot-f input{margin-top:4px;padding:10px 12px;border:1px solid #D9C7D3;border-radius:8px;font:inherit;font-size:15px;font-weight:400;color:#3C3C3C;background:#fff}
+#depot .depot-b{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+#depot .depot-b button{display:inline-flex;align-items:center;gap:8px;background:var(--prune,#8C1E70);color:#fff;border:0;padding:12px 22px;border-radius:8px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#depot .depot-b button:hover{background:var(--prune-fonce,#5E1349)}
+#depot #pdfErr{color:var(--ko,#B23B3B);font-weight:700;font-size:14px}
+#depot #pdfOk{color:var(--ok,#2F7A4F);font-weight:700;font-size:14px}
+#depot .aide{font-size:12.5px;color:var(--gris-moyen,#8A7A85);margin:6px 0 0}
+#depot .aide a{color:var(--prune,#8C1E70)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 4 <span>/</span> Évaluation</div><h1>Évaluation de la journée</h1><p class="sous">Écrits professionnels 4 — 20 questions dont 3 productions écrites · seuil 70 %</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">AVANT DE COMMENCER</span>20 questions sur l'ensemble de la journée. 2 d'entre elles appellent <b>PLUSIEURS RÉPONSES</b> : elles sont signalées et se comptent tout ou rien. 3 sont des <b>PRODUCTIONS ÉCRITES</b> (une lettre, un e-mail, un texte à corriger) : elles ne sont pas notées automatiquement et sont reprises par votre formateur. Prévoyez du temps : elles demandent à être rédigées avec soin, puis relues. Le seuil de réussite est fixé à <b>70 %</b>, soit 12 bonnes réponses sur 17 questions à choix. La validation n'est possible qu'une fois toutes les questions traitées ; ensuite, vos réponses sont figées et la correction s'affiche. <b>Un seul passage.</b></div>
+<div class="enc ci"><span class="t">CE QUE VOUS OBTIENDREZ</span>À la validation, un <b>BILAN PDF</b> se télécharge : score global, résultat par thème et détail question par question, avec la bonne réponse et son explication. <span class="depot360">C'est ce PDF que vous <b>déposez dans 360Learning</b> : il atteste de votre passage.</span></div>
+</div>
+
+<div class="prog"><i id="jauge"></i></div>
+<p style="font-size:13px;color:var(--gris-moyen);margin:0 0 6px" id="compteur">0 question traitée sur 20</p>
+
+<div id="questions"></div>
+<div id="resultat"></div>
+<div id="depotZone" style="display:none"><div id="depot">
+<h2><span class="num">·</span>Votre PDF à déposer</h2>
+<div class="carte">
+<div class="enc ci depot360"><span class="t">À DÉPOSER DANS 360LEARNING</span>Téléchargez votre bilan de QCM au format PDF, puis <b>déposez-le dans l'activité de dépôt qui suit</b> dans 360Learning. Sans ce dépôt, l'activité n'est pas considérée comme réalisée.</div>
+<div class="depot-f" id="pdfChamps">
+ <label>Nom<input id="pdfNom" autocomplete="family-name"></label>
+ <label>Prénom<input id="pdfPrenom" autocomplete="given-name"></label>
+</div>
+<div class="depot-b"><button type="button" id="pdfBtn">⬇ Télécharger mon PDF</button><span id="pdfErr"></span><span id="pdfOk"></span></div>
+<p class="aide">Si le téléchargement ne démarre pas, <a href="#" id="pdfOuvrir">ouvrez le PDF dans un nouvel onglet</a> puis enregistrez-le.</p>
+</div>
+</div></div>
+
+<div class="barre sticky">
+ <button class="btn" id="valider" disabled>Valider le QCM et télécharger le bilan</button>
+ <span id="etatBtn" style="font-size:13px;color:var(--gris-moyen)">Répondez aux 20 questions pour pouvoir valider.</span>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+/* ---------- PDF à déposer dans 360Learning (jsPDF 2.5.1) ----------
+   Module commun à toutes les activités du DA : bandeau prune, identité,
+   score, titres, paragraphes, tableaux, blocs de correction, pied de page
+   TMK et numérotation. Le texte passe par txt() : balises retirées et
+   caractères hors WinAnsi remplacés, sans quoi jsPDF les rend en charabia. */
+const PDFTMK = (function(){
+ const C = {prune:[94,19,73], rose:[199,123,170], pale:[244,230,238], filet:[232,220,229],
+            texte:[60,60,60], gris:[138,122,133], ok:[47,122,79], ko:[178,59,59], moyen:[176,120,20]};
+ const W = new Set('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ');
+ const REMPL = {'①':'1)','②':'2)','③':'3)','④':'4)','⑤':'5)','⑥':'6)','→':'->','≤':'<=','≥':'>=',
+   '✓':'','✔':'','✗':'','✘':'','◐':'','↻':'','⬇':'',' ':' ',' ':' ',' ':' ','‑':'-','‐':'-'};
+ function txt(s){
+  if(s===null||s===undefined) return '';
+  const d = document.createElement('div');
+  d.innerHTML = String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|div)>/gi,'\n');
+  let t = d.textContent;
+  t = [...t].map(c => c in REMPL ? REMPL[c] : c).join('');
+  t = [...t].filter(c => { const k = c.charCodeAt(0); return c==='\n' || (k>=32 && k<256) || W.has(c); }).join('');
+  return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/ {2,}/g,' ').trim();
+ }
+ function dispo(){ return !!(window.jspdf && window.jspdf.jsPDF); }
+
+ function creer(o){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:'mm', format:'a4'});
+  const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+  const M = 15, LARG = PW - 2*M, BAS = PH - 18;
+  let y = 0;
+  const couleur = (c)=>doc.setTextColor(c[0],c[1],c[2]);
+  const fond = (c)=>doc.setFillColor(c[0],c[1],c[2]);
+  const trait = (c)=>doc.setDrawColor(c[0],c[1],c[2]);
+  const place = (h)=>{ if(y + h > BAS){ doc.addPage(); y = M; return true; } return false; };
+  const lignes = (s, l, taille, style)=>{ doc.setFont('helvetica', style||'normal'); doc.setFontSize(taille); return doc.splitTextToSize(txt(s), l); };
+  const LH = (taille)=>taille*0.42;
+
+  // ---- bandeau
+  const d = o.date || new Date();
+  const dd = d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const tl = lignes(o.titre, LARG, 15, 'bold');
+  const hb = 20 + tl.length*6.3 + (o.sous ? 5 : 0);
+  fond(C.prune); doc.rect(0,0,PW,hb,'F'); fond(C.rose); doc.rect(0,hb,PW,1.4,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(234,211,227);
+  doc.text(txt(o.bandeau).toUpperCase(), M, 10);
+  doc.setFontSize(15); doc.setTextColor(255,255,255); doc.text(tl, M, 18);
+  if(o.sous){ doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(234,211,227); doc.text(txt(o.sous), M, 18 + tl.length*6.3); }
+  y = hb + 7;
+
+  // ---- identité
+  fond(C.pale); doc.roundedRect(M, y, LARG, 17, 2, 2, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(8); couleur(C.prune); doc.text('STAGIAIRE', M+4, y+5.5);
+  doc.setFontSize(12); couleur(C.texte); doc.text(txt(o.stagiaire || 'Non renseigné'), M+4, y+12);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8.5); couleur(C.gris);
+  doc.text('Réalisé le ' + dd, PW-M-4, y+12, {align:'right'});
+  y += 23;
+
+  const api = {
+   doc, txt,
+   score(gros, lib, etat){
+    place(22);
+    fond(etat==='ko' ? C.ko : (etat==='moyen' ? C.moyen : (etat==='ok' ? C.ok : C.prune)));
+    doc.roundedRect(M, y, LARG, 18, 2, 2, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.setTextColor(255,255,255); doc.text(txt(gros), M+5, y+12);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    const l = doc.splitTextToSize(txt(lib), LARG-60); doc.text(l, PW-M-5, y+ (l.length>1 ? 8 : 11), {align:'right'});
+    y += 24; return api;
+   },
+   h(titre){
+    place(16);
+    y += 2; doc.setFont('helvetica','bold'); doc.setFontSize(12.5); couleur(C.prune); doc.text(txt(titre), M, y+4);
+    trait(C.filet); doc.setLineWidth(0.5); doc.line(M, y+6.5, PW-M, y+6.5);
+    y += 11; return api;
+   },
+   p(s, opt){
+    opt = opt||{}; const t = opt.taille||10;
+    const l = lignes(s, LARG - (opt.retrait||0), t, opt.style);
+    couleur(opt.couleur||C.texte);
+    for(const x of l){ place(LH(t)+1); doc.text(x, M+(opt.retrait||0), y+LH(t)); y += LH(t)+0.9; }
+    y += opt.apres===undefined ? 2.5 : opt.apres; return api;
+   },
+   encadre(titre, s, etat){
+    const coul = etat==='ko' ? C.ko : (etat==='moyen' ? C.moyen : (etat==='ok' ? C.ok : C.rose));
+    const l = lignes(s, LARG-10, 9.8);
+    const h = 9 + l.length*(LH(9.8)+0.9) + 3;
+    place(Math.min(h, 60));
+    if(y + h > BAS){ // trop long pour une page : on l'écrit en paragraphes
+      api.p(titre, {style:'bold', taille:9, couleur:coul, apres:1}); return api.p(s);
+    }
+    fond([252,249,251]); doc.rect(M, y, LARG, h, 'F'); fond(coul); doc.rect(M, y, 1.6, h, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(8.5); couleur(coul); doc.text(txt(titre).toUpperCase(), M+5, y+5.5);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.8); couleur(C.texte);
+    doc.text(l, M+5, y+10.5, {lineHeightFactor:1.25});
+    y += h + 4; return api;
+   },
+   /* tableau : head = ['A','B'], rows = [[..],[..]], largeurs en fractions, etats facultatifs par ligne */
+   table(head, rows, fr, etats){
+    const larg = fr.map(f=>f*LARG), pad = 1.8, t = 8.8, lh = LH(t)+0.6;
+    const entete = ()=>{
+      const hl = head.map((h,i)=>lignes(h, larg[i]-2*pad, t, 'bold'));
+      const hh = Math.max(...hl.map(l=>l.length))*lh + 2*pad;
+      fond(C.pale); doc.rect(M, y, LARG, hh, 'F'); couleur(C.prune); doc.setFont('helvetica','bold'); doc.setFontSize(t);
+      let x = M; hl.forEach((l,i)=>{ doc.text(l, x+pad, y+pad+lh-0.8); x += larg[i]; });
+      y += hh;
+    };
+    place(20); entete();
+    rows.forEach((r,k)=>{
+      const cl = r.map((c,i)=>lignes(c, larg[i]-2*pad, t, i===0?'bold':'normal'));
+      const hr = Math.max(...cl.map(l=>l.length))*lh + 2*pad;
+      if(place(hr)) entete();
+      if(k%2===1){ fond([252,249,251]); doc.rect(M, y, LARG, hr, 'F'); }
+      let x = M;
+      cl.forEach((l,i)=>{
+        const e = etats && etats[k] && i===r.length-1 ? etats[k] : null;
+        couleur(e==='ok' ? C.ok : e==='ko' ? C.ko : e==='moyen' ? C.moyen : C.texte);
+        doc.setFont('helvetica', (i===0 || e) ? 'bold' : 'normal'); doc.setFontSize(t);
+        doc.text(l, x+pad, y+pad+lh-0.8); x += larg[i];
+      });
+      trait(C.filet); doc.setLineWidth(0.2); doc.line(M, y+hr, PW-M, y+hr);
+      y += hr;
+    });
+    y += 5; return api;
+   },
+   /* bloc de correction : barre verte ou rouge, titre, lignes de texte */
+   bloc(titre, items, etat){
+    const coul = etat==='ko' ? C.ko : (etat==='ok' ? C.ok : C.rose);
+    const parts = items.filter(x=>x).map(x=>typeof x==='string' ? {s:x} : x);
+    const tl = lignes(titre, LARG-8, 9.6, 'bold');
+    const pl = parts.map(p=>({l:lignes(p.s, LARG-8, 9.2, p.style), p}));
+    const h = 4 + tl.length*(LH(9.6)+0.8) + pl.reduce((s,x)=>s + x.l.length*(LH(9.2)+0.8) + 1.2, 0) + 2;
+    if(h < BAS - M) place(h);
+    const y0 = y, p0 = doc.internal.getCurrentPageInfo().pageNumber;
+    y += 4;
+    couleur(etat==='ko' ? C.ko : C.prune); doc.setFont('helvetica','bold'); doc.setFontSize(9.6);
+    for(const x of tl){ place(5); doc.text(x, M+5, y+LH(9.6)-0.6); y += LH(9.6)+0.8; }
+    pl.forEach(({l,p})=>{
+      doc.setFont('helvetica', p.style||'normal'); doc.setFontSize(9.2); couleur(p.couleur ? C[p.couleur] : C.texte);
+      for(const x of l){ if(place(5)) {} doc.text(x, M+5, y+LH(9.2)-0.6); y += LH(9.2)+0.8; }
+      y += 1.2;
+    });
+    if(doc.internal.getCurrentPageInfo().pageNumber === p0){
+      fond(coul); doc.rect(M, y0+1, 1.5, y-y0, 'F');
+    }
+    y += 4; return api;
+   },
+   espace(h){ y += h; return api; },
+   finir(){
+    const n = doc.internal.getNumberOfPages();
+    for(let i=1;i<=n;i++){
+      doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8); couleur(C.gris);
+      doc.text('TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A', PW/2, PH-8, {align:'center'});
+      doc.text(i + ' / ' + n, PW-M, PH-8, {align:'right'});
+    }
+    return api;
+   },
+   enregistrer(nom){
+    api.finir();
+    try { doc.save(nom); } catch(e) { window.open(doc.output('bloburl'), '_blank'); }
+    return api;
+   },
+   ouvrir(){ api.finir(); window.open(doc.output('bloburl'), '_blank'); return api; }
+  };
+  return api;
+ }
+ function nomFichier(prefixe, stagiaire){
+  const n = (stagiaire||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  return prefixe + (n ? '_' + n : '') + '_' + new Date().toISOString().slice(0,10) + '.pdf';
+ }
+ /* Branche le bloc « PDF à déposer » de la page : champs nom/prénom, bouton, secours.
+    o.identite() renvoie le nom déjà connu (QCM avec écran d'identité) ou null ;
+    o.construire(stagiaire) renvoie l'objet PDF prêt ; o.prefixe nomme le fichier. */
+ function lms(){ const p = new URLSearchParams(location.search); return p.get('lms')==='1' || p.get('contexte')==='lms'; }
+ function brancher(o){
+  const racine = document.getElementById('depot'); if(!racine) return {rafraichir(){}};
+  if(lms()) document.querySelectorAll('.depot360').forEach(e=>e.style.display='none');
+  const champs = document.getElementById('pdfChamps');
+  const connu = ()=> o.identite ? o.identite() : null;
+  const rafraichir = ()=>{ if(champs) champs.style.display = connu() ? 'none' : ''; };
+  rafraichir();
+  const err = document.getElementById('pdfErr');
+  const qui = ()=>{
+    if(connu()) return connu();
+    const n = document.getElementById('pdfNom').value.trim(), p = document.getElementById('pdfPrenom').value.trim();
+    if(n.length<2 || p.length<2){ if(lms() && !n && !p) return ''; err.textContent = 'Indiquez votre nom et votre prénom : ils figurent sur le PDF que vous déposez.'; return null; }
+    return p + ' ' + n.toUpperCase();
+  };
+  const faire = (ouvrir)=>{
+    err.textContent = '';
+    if(!dispo()){ err.textContent = "Le module PDF n'a pas pu se charger. Vérifiez votre connexion, puis rechargez la page."; return; }
+    const s = qui(); if(s===null) return;
+    const pdf = o.construire(s);
+    if(ouvrir) pdf.ouvrir(); else pdf.enregistrer(nomFichier(o.prefixe, s));
+    document.getElementById('pdfOk').textContent = 'PDF généré. ' + (lms() ? '' : 'Déposez-le maintenant dans 360Learning.');
+  };
+  document.getElementById('pdfBtn').addEventListener('click', ()=>faire(false));
+  document.getElementById('pdfOuvrir').addEventListener('click', e=>{ e.preventDefault(); faire(true); });
+
+  return {rafraichir};
+ }
+ return {creer, txt, dispo, nomFichier, brancher, lms};
+})();
+
+
+/* ---------- blocage du copier-coller ---------- */
+['copy','cut','paste','contextmenu','dragstart','selectstart'].forEach(ev=>
+  document.addEventListener(ev, e=>e.preventDefault()));
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && ['c','x','v','u','s','p','a'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+const CODE = "ecrits_pro_4_evaluation";
+const BANDEAU = "Écrits professionnels 4 / Évaluation";
+const TITRE_BILAN = "Bilan — Évaluation de la journée";
+const THEMES = {
+ "T1": "Participe passé des verbes pronominaux",
+ "T2": "Subjonctif présent",
+ "T3": "Syntaxe",
+ "T4": "Style et ton professionnel",
+ "T5": "Formules et présentation de la lettre",
+ "T6": "Productions écrites"
+};
+const Q = [
+ {
+  "th": "T1",
+  "en": "Complétez : « Les deux collègues se sont … les appels de la matinée. »",
+  "rf": "Module 2",
+  "op": [
+   "réparti",
+   "répartis",
+   "réparties",
+   "répartie"
+  ],
+  "c": 0,
+  "ex": "Elles ont réparti quoi ? les appels, COD placé après le verbe : participe invariable."
+ },
+ {
+  "th": "T1",
+  "en": "Complétez : « Après plusieurs relances, la cliente s'est enfin … à signer. »",
+  "rf": "Module 2",
+  "op": [
+   "décidé",
+   "décidée",
+   "décidés",
+   "décidées"
+  ],
+  "c": 1,
+  "ex": "Elle a décidé qui ? elle-même : « se » est COD, placé avant. Accord au féminin singulier."
+ },
+ {
+  "th": "T1",
+  "en": "Quelle phrase est correctement accordée ?",
+  "rf": "Module 2",
+  "op": [
+   "Elles se sont souvenu de notre rendez-vous.",
+   "Elles se sont souvenues de notre rendez-vous.",
+   "Elles se sont souvenus de notre rendez-vous.",
+   "Elles se sont souvenue de notre rendez-vous."
+  ],
+  "c": 1,
+  "ex": "Se souvenir est essentiellement pronominal : accord avec le sujet « elles »."
+ },
+ {
+  "th": "T1",
+  "en": "Dans quelles phrases le participe est-il correct ?",
+  "rf": "Module 2",
+  "op": [
+   "Les deux directrices se sont écrit tout l'été.",
+   "Les lettres qu'elles se sont écrites sont archivées.",
+   "Les candidats se sont succédés à l'accueil.",
+   "Ils se sont plu à rappeler cette anecdote."
+  ],
+  "c": [
+   0,
+   1,
+   3
+  ],
+  "ex": "Écrit : « se » COI, pas de COD avant. Écrites : COD « qu' » avant. Plu : toujours invariable. Il faut « se sont succédé ».",
+  "multi": true
+ },
+ {
+  "th": "T2",
+  "en": "Complétez : « Il est indispensable que vous … votre contrat avant lundi. »",
+  "rf": "Module 3",
+  "op": [
+   "lisez",
+   "lisiez",
+   "lirez",
+   "lisez-le"
+  ],
+  "c": 1,
+  "ex": "Il est indispensable que appelle le subjonctif : que vous lisiez (substitution : que vous preniez)."
+ },
+ {
+  "th": "T2",
+  "en": "Quelle forme est correcte ? « Je crains qu'elle ne … pas notre proposition. »",
+  "rf": "Module 3",
+  "op": [
+   "voit",
+   "voie",
+   "voye",
+   "voies"
+  ],
+  "c": 1,
+  "ex": "Craindre que appelle le subjonctif : qu'elle voie, avec un e muet."
+ },
+ {
+  "th": "T2",
+  "en": "Complétez : « Après que le conseiller vous … le dossier, vous recevrez une confirmation. »",
+  "rf": "Module 3",
+  "op": [
+   "ait transmis",
+   "aura transmis",
+   "aie transmis",
+   "transmette"
+  ],
+  "c": 1,
+  "ex": "Après que présente un fait accompli : indicatif, ici le futur antérieur. Jamais « après qu'il ait »."
+ },
+ {
+  "th": "T2",
+  "en": "Quelles phrases emploient correctement le subjonctif ?",
+  "rf": "Module 3",
+  "op": [
+   "Nous attendrons que vous ayez reçu le colis.",
+   "Bien que nous ayons relancé le fournisseur, le délai reste long.",
+   "Puisque vous soyez client, vous bénéficiez de la remise.",
+   "Je pense que vous soyez satisfait."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "ex": "Attendre que et bien que appellent le subjonctif. Puisque et penser que (affirmatif) appellent l'indicatif : puisque vous êtes, je pense que vous êtes.",
+  "multi": true
+ },
+ {
+  "th": "T3",
+  "en": "Quelle phrase est correctement construite ?",
+  "rf": "Module 4",
+  "op": [
+   "Votre carte étant expirée, nous vous en adressons une nouvelle.",
+   "Étant expirée, nous vous adressons une nouvelle carte.",
+   "Votre carte, étant expirée, une nouvelle vous est adressée par nos soins de ce fait.",
+   "Ayant expiré, nous remplaçons votre carte."
+  ],
+  "c": 0,
+  "ex": "Le participe a ici son propre sujet (votre carte) : la phrase est correcte. Dans les autres, le participe se rapporte à un autre sujet que la carte (« nous », « une nouvelle »)."
+ },
+ {
+  "th": "T3",
+  "en": "Complétez : « Merci de m'indiquer … vous préférez : un rappel par téléphone ou un rendez-vous. »",
+  "rf": "Module 4",
+  "op": [
+   "ce que",
+   "qu'est-ce que",
+   "quoi est-ce que",
+   "quoi"
+  ],
+  "c": 0,
+  "ex": "Dans une interrogation indirecte, on écrit « ce que »."
+ },
+ {
+  "th": "T3",
+  "en": "Quelle phrase est correcte ?",
+  "rf": "Module 4",
+  "op": [
+   "Voici les garanties que vous pouvez bénéficier.",
+   "Voici les garanties dont vous pouvez bénéficier.",
+   "Voici les garanties desquelles vous pouvez en bénéficier.",
+   "Voici les garanties où vous pouvez bénéficier."
+  ],
+  "c": 1,
+  "ex": "On bénéficie de quelque chose : « dont »."
+ },
+ {
+  "th": "T4",
+  "en": "Quelle phrase est la plus professionnelle pour relancer un client ?",
+  "rf": "Module 5",
+  "op": [
+   "Vous ne nous avez toujours pas renvoyé votre contrat.",
+   "Sauf erreur de notre part, nous n'avons pas encore reçu votre contrat signé.",
+   "Vous avez encore oublié de renvoyer votre contrat.",
+   "Votre contrat aurait dû nous parvenir depuis longtemps."
+  ],
+  "c": 1,
+  "ex": "On constate sans accuser : « sauf erreur de notre part »."
+ },
+ {
+  "th": "T4",
+  "en": "Quelle version allège « Ce qui retarde votre dossier, c'est l'absence de signature » ?",
+  "rf": "Module 5",
+  "op": [
+   "Votre dossier est retardé, ce qui est dû à l'absence de signature.",
+   "Votre dossier attend votre signature pour être finalisé.",
+   "Ce qui fait que votre dossier est retardé, c'est la signature.",
+   "L'absence de signature, c'est ce qui retarde votre dossier."
+  ],
+  "c": 1,
+  "ex": "On commence par le sujet réel, sans « ce qui… c'est », et l'on présente positivement ce qui reste à faire."
+ },
+ {
+  "th": "T4",
+  "en": "Quelle formulation est positive ?",
+  "rf": "Module 5",
+  "op": [
+   "Votre remboursement ne sera pas effectué avant le 10 juin.",
+   "Votre remboursement interviendra à compter du 10 juin.",
+   "Pas de remboursement avant le 10 juin.",
+   "Il est impossible de vous rembourser avant le 10 juin."
+  ],
+  "c": 1,
+  "ex": "On dit ce qui va se passer et quand, plutôt que ce qui ne se passera pas."
+ },
+ {
+  "th": "T5",
+  "en": "Une lettre commence par « Madame, Monsieur, ». Quelle formule finale est correcte ?",
+  "rf": "Module 6",
+  "op": [
+   "Nous vous prions d'agréer, Madame, Monsieur, nos salutations distinguées.",
+   "Nous vous prions d'agréer, chers clients, nos salutations distinguées.",
+   "Nous vous prions d'agréer Madame, Monsieur, l'expression de nos salutations distinguées.",
+   "Veuillez agréer, Madame, Monsieur, l'expression de nos salutations."
+  ],
+  "c": 0,
+  "ex": "Même civilité que la formule d'appel, entre virgules, et des salutations sans « expression »."
+ },
+ {
+  "th": "T5",
+  "en": "Où place-t-on la date dans une lettre ?",
+  "rf": "Module 6",
+  "op": [
+   "En haut à gauche, avant l'expéditeur",
+   "À droite, sous le bloc du destinataire, précédée du lieu",
+   "Sous la signature",
+   "Dans l'objet"
+  ],
+  "c": 1,
+  "ex": "Le lieu et la date se placent à droite, sous le destinataire : Blois, le 3 juin 2026."
+ },
+ {
+  "th": "T5",
+  "en": "Quelle formule de contexte est la plus adaptée ?",
+  "rf": "Module 6",
+  "op": [
+   "Nous accusons réception de votre courrier du 2 mai.",
+   "Vous nous avez écrit le 2 mai au sujet de votre facture.",
+   "Suite à votre courrier du 2 mai, …",
+   "Votre courrier du 2 mai a été réceptionné par nos services."
+  ],
+  "c": 1,
+  "ex": "On commence par « vous » et l'on évite les formules administratives ou critiquées (accusons réception, suite à)."
+ },
+ {
+  "th": "T6",
+  "en": "<b>Rédigez la lettre correspondant à la situation suivante.</b> Appliquez toutes les consignes de rédaction d'Écrits professionnels 3 et 4 et relisez votre écrit avec la grille « Vérifier avant d'envoyer ». Trois consignes non respectées : production non validée.<br><br>Vous travaillez au service client de la société Phone7. Vous avez reçu aujourd'hui la lettre d'un client, M. Édouard Jenak, qui conteste le montant très élevé de sa facture téléphonique du mois dernier (141,67 euros). Il s'avère qu'il a tort : il a passé de nombreux appels en dehors de la zone Europe (au Canada). Vous répondez à M. Jenak par le même canal. N.B. Le client n'est pas de mauvaise foi : il ignorait simplement que son forfait n'incluait pas les appels en dehors de la zone Europe.<br><br><b>Phone7</b> : 8 rue des Lilas, 41000 Blois · 09 45 32 18 23 · service-client@phone7.com · www.phone7.fr<br><b>Client</b> : M. Édouard Jenak, 67 impasse du Château, 59000 Lille · N° de ligne : 07 85 64 32 54",
+  "rf": "Modules 5 et 6 — corrigée par la formatrice",
+  "ouverte": true,
+  "minlen": 700,
+  "modele": "Phone7 — 8 rue des Lilas — 41000 Blois — 09 45 32 18 23 — service-client@phone7.com — www.phone7.fr<br>Monsieur Édouard Jenak — 67 impasse du Château — 59000 Lille<br>Blois, le 3 juin 2026<br>N° de ligne : 07 85 64 32 54<br>Objet : votre facture de mai — appels hors zone Europe<br><br>Monsieur,<br>Vous contestez le montant de votre facture du mois de mai, qui s'élève à 141,67 euros.<br>Après vérification, ce montant correspond aux appels que vous avez passés vers le Canada. Votre forfait comprend les appels en France et dans la zone Europe ; les appels hors de cette zone sont facturés en supplément, selon les tarifs indiqués dans vos conditions générales.<br>Afin de vous aider à maîtriser vos dépenses lors de vos prochains séjours à l'étranger, nous vous invitons à consulter les tarifs internationaux dans votre espace client avant votre départ, ou à contacter notre service client au 09 45 32 18 23 : un conseiller vous indiquera l'option la mieux adaptée à vos besoins.<br>Nous restons à votre écoute pour toute précision et vous prions de recevoir, Monsieur, nos sincères salutations.<br><br>Julien Morel — Conseiller clientèle, service client Phone7",
+  "grille": [
+   "Présentation complète : expéditeur, destinataire, lieu et date, référence (n° de ligne), objet précis.",
+   "Formule d'appel « Monsieur, » et contexte qui reformule la contestation, sans reproche ni « accusons réception ».",
+   "Explication factuelle : appels vers le Canada, hors forfait ; le client n'est jamais mis en faute.",
+   "Une solution pour l'avenir, présentée positivement, et une formule de convivialité.",
+   "Formule de politesse qui reprend « Monsieur » entre virgules ; signature avec nom et fonction ; aucune faute."
+  ]
+ },
+ {
+  "th": "T6",
+  "en": "<b>Rédigez l'e-mail correspondant à la situation suivante.</b> Appliquez toutes les consignes de rédaction d'Écrits professionnels 3 et 4 et relisez votre écrit avec la grille « Vérifier avant d'envoyer ». Trois consignes non respectées : production non validée.<br><br>Vous êtes chargé(e) de clientèle pour la Fnac. Vous avez reçu l'e-mail ci-dessous ; répondez à M. Dabilaiz. Informations : l'appareil est sous garantie ; M. Dabilaiz peut se rendre au service après-vente d'un magasin Fnac ou contacter le SAV au 08 67 50 13 25 ; après diagnostic : réparation, échange ou remboursement. Service client Fnac : 08 67 50 13 20 · service-client@fnac.com.<br>Présentez votre réponse comme suit : De : / À : / Objet :. Dans le bloc signature, mentionnez uniquement votre prénom et votre fonction.<br><br><i>De : n.dabilaiz@gmail.com · À : service-client@fnac.com · Objet : Panne appareil<br>Bonjour, J'ai acheté une enceinte Bluetooth Marshall à la Fnac d'Aix-en-Provence, le 12 du mois dernier, et j'ai déjà un problème ! L'enceinte fonctionne une fois sur deux, le bouton marche/arrêt reste coincé. J'ai quand même payé presque 300 euros ! En plus je suis à Marseille en ce moment. Qu'est-ce que je fais ? Merci de me répondre rapidement, Nathan Dabilaiz</i>",
+  "rf": "Modules 5 et 6 — corrigée par la formatrice",
+  "ouverte": true,
+  "minlen": 450,
+  "modele": "De : service-client@fnac.com<br>À : n.dabilaiz@gmail.com<br>Objet : Votre enceinte Marshall sous garantie<br><br>Bonjour Monsieur Dabilaiz,<br>Vous nous signalez un dysfonctionnement de l'enceinte Bluetooth Marshall achetée le 12 mai dans notre magasin d'Aix-en-Provence : le bouton marche/arrêt reste coincé.<br>Nous comprenons votre déception. Votre appareil est sous garantie : vous pouvez le déposer au service après-vente de n'importe quel magasin Fnac, y compris à Marseille, ou contacter notre SAV au 08 67 50 13 25.<br>Après diagnostic, nos techniciens procéderont à la réparation, à l'échange ou au remboursement de votre enceinte.<br>Nous restons à votre écoute pour toute précision.<br><br>Bien cordialement,<br>Camille — Chargée de clientèle",
+  "grille": [
+   "En-tête De / À / Objet ; objet précis de cinq à sept mots.",
+   "Formule d'appel personnalisée ; contexte qui reformule la panne, en commençant par « vous ».",
+   "Compréhension exprimée, puis la solution : garantie, magasin Fnac de Marseille ou SAV, avec le numéro.",
+   "La suite après diagnostic (réparation, échange ou remboursement) ; une formule de convivialité.",
+   "Formule finale d'e-mail (Bien cordialement) ; signature réduite au prénom et à la fonction ; aucune faute."
+  ]
+ },
+ {
+  "th": "T6",
+  "en": "<b>Le texte suivant comporte deux erreurs de syntaxe, quatre erreurs d'accord de participes passés de verbes pronominaux et une erreur liée à la confusion entre subjonctif et indicatif.</b> Recopiez le texte en le corrigeant.<br><br><i>Depuis des années, Elena s'est habituée à consommer sans réfléchir, grâce à un salaire élevé. Les produits qu'elle s'est achetée dernièrement sont davantage axés sur la culture. Elle s'est aperçu qu'elle ne s'était jamais sentie aussi bien : en se libérant d'achats inutiles, elle ne s'est plus ennuyée. Elle s'est procurée un piano et s'est remise à la musique. Elle s'est toujours demandé pourquoi n'avait-elle pas repris ses activités artistiques. Le niveau de vie qu'elle bénéficie lui a permis d'acquérir son piano. La surconsommation l'a détournée de ses premiers centres d'intérêt. Bien qu'elle voit dans la musique une simple passion, elle n'exclut pas un jour de se professionnaliser ; elle s'est même permise un enregistrement pour une radio locale.</i>",
+  "rf": "Modules 2, 3 et 4 — corrigée par la formatrice",
+  "ouverte": true,
+  "minlen": 600,
+  "modele": "Depuis des années, Elena s'est habituée à consommer sans réfléchir, grâce à un salaire élevé. Les produits qu'elle s'est <b>achetés</b> dernièrement sont davantage axés sur la culture. Elle s'est <b>aperçue</b> qu'elle ne s'était jamais sentie aussi bien : en se libérant d'achats inutiles, elle ne s'est plus ennuyée. Elle s'est <b>procuré</b> un piano et s'est remise à la musique. Elle s'est toujours demandé pourquoi <b>elle n'avait pas</b> repris ses activités artistiques. Le niveau de vie <b>dont</b> elle bénéficie lui a permis d'acquérir son piano. La surconsommation l'a détournée de ses premiers centres d'intérêt. Bien qu'elle <b>voie</b> dans la musique une simple passion, elle n'exclut pas un jour de se professionnaliser ; elle s'est même <b>permis</b> un enregistrement pour une radio locale.",
+  "grille": [
+   "Achetés : COD « qu' » (les produits) placé avant, masculin pluriel.",
+   "Aperçue : s'apercevoir, verbe autonome, accord avec le sujet « Elena » ; procuré et permis : COD placé après, invariables.",
+   "Pourquoi elle n'avait pas repris : interrogation indirecte, sans inversion.",
+   "Dont elle bénéficie : bénéficier de.",
+   "Bien qu'elle voie : bien que + subjonctif. Aucune faute nouvelle introduite en recopiant."
+  ]
+ }
+];
+const SEUIL = 70;
+const rep = Q.map(()=>null);
+let valide = false;
+
+function rendre(){
+ document.getElementById('questions').innerHTML = Q.map((q,i)=>`
+  <div class="qbloc" id="q${i}">
+   <span class="qnum">Question ${i+1} / ${Q.length}</span><span class="qth">${THEMES[q.th]}</span>
+   <div class="qen">${q.en}</div>
+   ${q.multi?'<div class="multi">Plusieurs réponses attendues — la question est juste seulement si la sélection est exactement la bonne.</div>':''}
+   ${q.ouverte
+     ? `<div class="multi">Question rédigée — ${q.minlen} caractères au minimum. Elle n'est pas notée automatiquement : votre réponse est reportée au bilan, avec la réponse modèle.</div>
+        <textarea class="redac" id="t${i}" rows="16" placeholder="Rédigez votre réponse…"></textarea>
+        <div class="cpt" id="cpt${i}">0 caractère</div>`
+     : q.op.map((o,j)=>`
+     <label class="opt" id="o${i}_${j}">
+      <input type="${q.multi?'checkbox':'radio'}" name="q${i}" value="${j}"> ${o}
+     </label>`).join('')}
+   <div class="corr" id="c${i}"></div>
+  </div>`).join('');
+
+ Q.forEach((q,i)=>{
+   if(q.ouverte){ document.getElementById('t'+i).addEventListener('input',()=>saisie(i)); }
+   else q.op.forEach((o,j)=>document.getElementById('o'+i+'_'+j).addEventListener('change',()=>saisie(i)));
+ });
+}
+
+function saisie(i){
+ if(valide) return;
+ const q = Q[i];
+ if(q.ouverte){
+   const t = document.getElementById('t'+i).value.trim();
+   document.getElementById('cpt'+i).textContent = t.length + (t.length>1?' caractères':' caractère')
+     + (t.length < q.minlen ? ' — encore ' + (q.minlen - t.length) : ' — longueur suffisante');
+   rep[i] = t.length >= q.minlen ? t : null;
+   avancement(); return;
+ }
+ const coches = [...document.querySelectorAll('input[name="q'+i+'"]')]
+   .map((el,j)=>el.checked?j:-1).filter(j=>j>=0);
+ rep[i] = q.multi ? (coches.length?coches:null) : (coches.length?coches[0]:null);
+ q.op.forEach((o,j)=>document.getElementById('o'+i+'_'+j)
+   .classList.toggle('sel', coches.includes(j)));
+ avancement();
+}
+
+function avancement(){
+ const faites = rep.filter(r=>r!==null).length;
+ document.getElementById('jauge').style.width = Math.round(faites/Q.length*100)+'%';
+ document.getElementById('compteur').textContent =
+   faites + (faites>1?' questions traitées':' question traitée') + ' sur ' + Q.length;
+ const b = document.getElementById('valider');
+ b.disabled = faites < Q.length;
+ document.getElementById('etatBtn').textContent = b.disabled
+   ? 'Répondez aux ' + Q.length + ' questions pour pouvoir valider.'
+   : 'Vous pouvez valider. Vos réponses seront alors figées.';
+}
+
+const AUTO = Q.map((q,i)=>i).filter(i=>!Q[i].ouverte);
+
+function juste(i){
+ const q = Q[i], r = rep[i];
+ if(q.ouverte || r===null) return false;
+ if(!q.multi) return r === q.c;
+ const a = [...r].sort().join(','), b = [...q.c].sort().join(',');
+ return a === b;
+}
+
+function libelle(i){
+ const q = Q[i], r = rep[i];
+ if(r===null) return "aucune réponse";
+ if(q.ouverte) return r;
+ return q.multi ? r.map(j=>q.op[j]).join(' + ') : q.op[r];
+}
+function attendu(i){
+ const q = Q[i];
+ return q.multi ? q.c.map(j=>q.op[j]).join(' + ') : q.op[q.c];
+}
+
+function corriger(){
+ valide = true;
+ document.querySelectorAll('.opt input').forEach(el=>el.disabled=true);
+ document.querySelectorAll('.redac').forEach(el=>el.disabled=true);
+ document.querySelectorAll('.opt').forEach(el=>el.classList.add('verrou'));
+ Q.forEach((q,i)=>{
+  if(q.ouverte){
+   const c = document.getElementById('c'+i);
+   c.className = 'corr on';
+   c.innerHTML = '<div class="enc ci"><span class="t">CORRIGÉE PAR VOTRE FORMATEUR</span>'
+     + '<b>Réponse modèle.</b> ' + q.modele
+     + '<br><br><b>Grille de relecture.</b><ul style="margin:6px 0 0 18px">'
+     + q.grille.map(p=>'<li>'+p+'</li>').join('') + '</ul>'
+     + '<br><i style="font-size:13px;color:var(--gris-moyen)">' + q.rf + '</i></div>';
+   return;
+  }
+  const ok = juste(i);
+  const bonnes = q.multi ? q.c : [q.c];
+  q.op.forEach((o,j)=>{
+    const el = document.getElementById('o'+i+'_'+j);
+    el.classList.remove('sel');
+    if(bonnes.includes(j)) el.classList.add('bonne');
+    const choisi = q.multi ? rep[i].includes(j) : rep[i]===j;
+    if(choisi && !bonnes.includes(j)) el.classList.add('mauvaise');
+  });
+  const c = document.getElementById('c'+i);
+  c.className = 'corr on';
+  c.innerHTML = `<div class="enc ${ok?'':'al'}"><span class="t">${ok?'✓ RÉPONSE JUSTE':'✗ RÉPONSE ATTENDUE : '+attendu(i)}</span>${q.ex}<br><i style="font-size:13px;color:var(--gris-moyen)">${q.rf}</i></div>`;
+ });
+
+ const score = AUTO.reduce((s,i)=>s+(juste(i)?1:0),0);
+ const NB = AUTO.length;
+ const pct = Math.round(score/NB*100);
+ const reussi = pct >= SEUIL;
+
+ const parTheme = {};
+ Object.keys(THEMES).forEach(t=>parTheme[t]={n:0,ok:0});
+ AUTO.forEach(i=>{ parTheme[Q[i].th].n++; if(juste(i)) parTheme[Q[i].th].ok++; });
+ Object.keys(parTheme).forEach(t=>{ if(parTheme[t].n===0) delete parTheme[t]; });
+
+ document.getElementById('resultat').innerHTML = `
+  <h2><span class="num">·</span>Votre résultat</h2>
+  <div class="score"><span class="gros">${score} / ${NB}</span>
+   <span class="lib">${pct} % — seuil de réussite fixé à ${SEUIL} %${Q.length>NB ? ' · '+(Q.length-NB)+' question(s) rédigée(s) corrigée(s) par le formateur' : ''}</span></div>
+  <div class="carte">
+   <div class="enc ${reussi?'':'ci'}"><span class="t">${reussi?'SEUIL ATTEINT':'SEUIL NON ATTEINT'}</span>${
+     reussi
+     ? "Seuil atteint sur les questions à choix. Vos trois productions écrites seront reprises par votre formateur : comparez-les dès maintenant aux réponses modèles."
+     : "Reprenez les fiches mémo des modules où le score est le plus bas, puis comparez vos productions écrites aux réponses modèles."}</div>
+   <table><thead><tr><th>Thème</th><th>Résultat</th></tr></thead><tbody>
+   ${Object.keys(parTheme).map(t=>`<tr><td>${THEMES[t]}</td><td class="n">${parTheme[t].ok} / ${parTheme[t].n}</td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="n">${score} / ${NB}</td></tr>
+   </tbody></table>
+   <div class="barre">
+   </div>
+   <p style="font-size:12.5px;color:var(--gris-moyen);font-style:italic">Votre bilan PDF a été téléchargé à la validation. S'il n'apparaît pas, téléchargez-le à nouveau ci-dessous.</p>
+  </div>`;
+
+ document.getElementById('valider').style.display='none';
+ document.getElementById('etatBtn').textContent = 'QCM validé — réponses figées.';
+ 
+ 
+ bilanHtml(score,pct,reussi,parTheme,NB);
+ document.getElementById('resultat').scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+
+const PREFIXE_PDF = "Evaluation_EP4";
+const SOUS_PDF = "Évaluation de la journée — bilan";
+
+let RES = null;
+function identiteQcm(){ try{ return IDENT.actif ? IDENT.prenom + ' ' + IDENT.nom.toUpperCase() : null; }catch(e){ return null; } }
+function bilanHtml(score,pct,reussi,parTheme,NB){
+ RES = {score,pct,reussi,parTheme,NB};
+ document.getElementById('depotZone').style.display = 'block';
+ DEPOT.rafraichir();
+ if(PDFTMK.dispo()){ const s = identiteQcm() || ''; try{ pdfQcm(s).enregistrer(PDFTMK.nomFichier(PREFIXE_PDF, s)); }catch(e){} }
+}
+function pdfQcm(stag){
+ const P = PDFTMK.creer({bandeau:BANDEAU, titre:TITRE_BILAN, sous:SOUS_PDF, stagiaire:stag});
+ P.score(RES.score + ' / ' + RES.NB, RES.pct + ' % — seuil de réussite ' + SEUIL + ' % — ' + (RES.reussi ? 'seuil atteint' : 'seuil non atteint'), RES.reussi ? 'ok' : 'ko');
+ P.h('Résultat par thème');
+ P.table(['Thème','Résultat'], Object.keys(RES.parTheme).map(t=>[THEMES[t], RES.parTheme[t].ok + ' / ' + RES.parTheme[t].n]), [.82,.18],
+   Object.keys(RES.parTheme).map(t=>RES.parTheme[t].ok===RES.parTheme[t].n ? 'ok' : (RES.parTheme[t].ok>=RES.parTheme[t].n-1 ? 'moyen' : 'ko')));
+ 
+ P.h('Détail des réponses');
+ Q.forEach((q,i)=>{
+  if(q.ouverte){
+   P.bloc('Question ' + (i+1) + ' — ' + THEMES[q.th] + ' — rédigée, corrigée par votre formateur',
+    [{s:q.en, style:'bold'}, {s:'Votre réponse :', style:'bold'}].concat(String(rep[i]||'').split(/\n/).map(l=>l.trim()?l:' '))
+     .concat([{s:'Réponse modèle :', style:'bold', couleur:'ok'}, q.modele, {s:'Grille de relecture : ' + q.grille.join(' · '), style:'italic', couleur:'gris'}]), 'neutre');
+   return;
+  }
+  const ok = juste(i);
+  P.bloc('Question ' + (i+1) + ' — ' + THEMES[q.th] + ' — ' + (ok ? 'juste' : 'erreur'),
+   [{s:q.en, style:'bold'}, 'Votre réponse : ' + libelle(i), ok ? null : {s:'Réponse attendue : ' + attendu(i), style:'bold', couleur:'ok'},
+    q.ex, q.rf ? {s:q.rf, style:'italic', couleur:'gris'} : null], ok ? 'ok' : 'ko');
+ });
+ return P;
+}
+const DEPOT = PDFTMK.brancher({prefixe:PREFIXE_PDF, identite:identiteQcm, construire:(s)=>pdfQcm(s)});
+
+document.getElementById('valider').addEventListener('click',()=>{
+ if(rep.filter(r=>r!==null).length < Q.length) return;
+ corriger();
+});
+
+rendre(); avancement();
+
+
+/* ---------- écran d'identité : 360Learning oui, LMS non ----------
+   Le portail du LMS connaît déjà le stagiaire par sa session : l'écran y
+   ferait doublon. Il est donc sauté lorsque l'URL porte ?lms=1, valeur
+   ajoutée au media_url dans la matrice. Partout ailleurs — 360Learning,
+   ouverture directe — l'écran s'affiche et son identité est reportée
+   dans le bilan téléchargé. */
+const IDENT = {actif:false, nom:'', prenom:''};
+
+function contexteLms(){
+  const p = new URLSearchParams(window.location.search);
+  return p.get('lms') === '1' || p.get('contexte') === 'lms';
+}
+
+function ecranIdentite(){
+  if(contexteLms()) return;
+  const v = document.createElement('div');
+  v.id = 'voile';
+  v.innerHTML = `
+   <div class="ident">
+    <div class="qnum">Avant de commencer</div>
+    <div class="qen">Identifiez-vous</div>
+    <p style="font-size:14.5px;color:var(--gris-moyen);margin:0 0 14px">
+     Votre nom et votre prénom figureront sur le bilan que vous téléchargerez à la fin.</p>
+    <div class="champ"><span class="lb">Nom</span><input class="num" id="idNom" style="text-align:left"></div>
+    <div class="champ"><span class="lb">Prénom</span><input class="num" id="idPrenom" style="text-align:left"></div>
+    <div class="barre"><button class="btn" id="idOk">Commencer le QCM</button>
+     <span id="idErr" class="verdict ko"></span></div>
+   </div>`;
+  document.body.appendChild(v);
+  const valider = () => {
+    const n = document.getElementById('idNom').value.trim();
+    const p = document.getElementById('idPrenom').value.trim();
+    if(n.length < 2 || p.length < 2){
+      document.getElementById('idErr').textContent = 'Renseignez votre nom et votre prénom.'; return; }
+    IDENT.actif = true; IDENT.nom = n; IDENT.prenom = p;
+    v.remove();
+  };
+  document.getElementById('idOk').addEventListener('click', valider);
+  v.addEventListener('keydown', e => { if(e.key === 'Enter') valider(); });
+  document.getElementById('idNom').focus();
+}
+
+ecranIdentite();
+
+</script>
+</body></html>
